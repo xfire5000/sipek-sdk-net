@@ -36,28 +36,72 @@ namespace Shahrah.Transport
 
         public Task<JObject> InquireAsync(string permitCode, string side, JObject waybill, CancellationToken cancellationToken = default(CancellationToken))
         {
+            return InquireAsync(permitCode, side, waybill, null, cancellationToken);
+        }
+
+        public Task<JObject> InquireAsync(string permitCode, string side, JObject waybill, string organizationCode, CancellationToken cancellationToken)
+        {
             var body = Copy(waybill);
             body["permit_code"] = permitCode;
             body["side"] = side;
-            return PostAsync("permits/inquiry", body, cancellationToken);
+            return PostAsync("permits/inquiry", body, cancellationToken, organizationCode);
         }
 
         public Task<JObject> ReserveAsync(string permitCode, string side, string nationalCode, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            return ReserveAsync(permitCode, side, nationalCode, null, cancellationToken);
+        }
+
+        public Task<JObject> ReserveAsync(string permitCode, string side, string nationalCode, string organizationCode, CancellationToken cancellationToken)
         {
             return PostAsync("permits/reserve", new JObject
             {
                 ["permit_code"] = permitCode,
                 ["side"] = side,
                 ["national_code"] = nationalCode
-            }, cancellationToken);
+            }, cancellationToken, organizationCode);
         }
 
         public Task<JObject> UsePermitsAsync(string senderPermitCode, string receiverPermitCode, JObject waybill, CancellationToken cancellationToken = default(CancellationToken))
         {
+            return UsePermitsAsync(senderPermitCode, receiverPermitCode, waybill, null, cancellationToken);
+        }
+
+        public Task<JObject> UsePermitsAsync(string senderPermitCode, string receiverPermitCode, JObject waybill, string organizationCode, CancellationToken cancellationToken)
+        {
             var body = Copy(waybill);
             body["sender_permit_code"] = senderPermitCode;
             body["receiver_permit_code"] = receiverPermitCode;
-            return PostAsync("permits/use", body, cancellationToken);
+            return PostAsync("permits/use", body, cancellationToken, organizationCode);
+        }
+
+        public Task<JObject> LookupPermitRecipientAsync(string mobile, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            return PostAsync("permits/issuance/lookup", new JObject { ["mobile"] = mobile }, cancellationToken);
+        }
+
+        public Task<JObject> RegisterPermitAsync(JObject permit, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            return PostAsync("permits/issuance", Copy(permit), cancellationToken);
+        }
+
+        public Task<JObject> GetPermitRequestAsync(long id, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            return SendAsync(HttpMethod.Get, PermitRequestPath(id), null, cancellationToken);
+        }
+
+        public Task<JObject> PayPermitRequestAsync(long id, string gateway = null, string callbackUrl = null, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            return PostAsync(PermitRequestPath(id) + "/pay", new JObject
+            {
+                ["gateway"] = gateway,
+                ["callback_url"] = callbackUrl
+            }, cancellationToken);
+        }
+
+        public Task<JObject> ConfirmPermitRequestAsync(long id, string otp, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            return PostAsync(PermitRequestPath(id) + "/confirm", new JObject { ["otp"] = otp }, cancellationToken);
         }
 
         // This endpoint accepts a registrar token, not a company software token.
@@ -75,13 +119,31 @@ namespace Shahrah.Transport
             return (JObject)value.DeepClone();
         }
 
-        private async Task<JObject> PostAsync(string path, JObject body, CancellationToken cancellationToken)
+        private static string PermitRequestPath(long id)
         {
-            using (var request = new HttpRequestMessage(HttpMethod.Post, new Uri(_baseUri, path)))
+            return "permits/issuance/" + id.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        private Task<JObject> PostAsync(string path, JObject body, CancellationToken cancellationToken, string organizationCode = null)
+        {
+            if (organizationCode != null)
+            {
+                body["organization_code"] = organizationCode;
+            }
+
+            return SendAsync(HttpMethod.Post, path, body, cancellationToken);
+        }
+
+        private async Task<JObject> SendAsync(HttpMethod method, string path, JObject body, CancellationToken cancellationToken)
+        {
+            using (var request = new HttpRequestMessage(method, new Uri(_baseUri, path)))
             {
                 request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _token);
-                request.Content = new StringContent(body.ToString(Formatting.None), Encoding.UTF8, "application/json");
+                if (body != null)
+                {
+                    request.Content = new StringContent(body.ToString(Formatting.None), Encoding.UTF8, "application/json");
+                }
 
                 using (var response = await _httpClient.SendAsync(request, cancellationToken).ConfigureAwait(false))
                 {

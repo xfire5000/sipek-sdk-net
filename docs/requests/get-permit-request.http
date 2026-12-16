@@ -1,0 +1,3 @@
+GET https://example.com/api/v1/transport-api/permits/issuance/42
+Accept: application/json
+Authorization: Bearer REPLACE_WITH_COMPANY_SOFTWARE_TOKEN

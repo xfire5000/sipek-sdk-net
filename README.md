@@ -1,24 +1,26 @@
-# Shahrah.Transport
+# Sipek.Transport
 
 کلاینت وب‌سرویس شرکت‌های حمل و نقل سیپک برای .NET Framework 4.6+ و .NETهای جدیدتر (`netstandard2.0`). وابستگی JSON آن `Newtonsoft.Json` است.
 
+[مستندات ورودی‌ها، پاسخ‌ها و خطاهای HTTP](docs/README.md)
+
 ## نصب
 
-پس از انتشار بسته در NuGet از `dotnet add package Shahrah.Transport --version 1.1.0` یا `Install-Package Shahrah.Transport -Version 1.1.0` استفاده کنید.
+پس از انتشار بسته در NuGet از `dotnet add package Sipek.Transport --version 1.1.0` یا `Install-Package Sipek.Transport -Version 1.1.0` استفاده کنید.
 
-برای ساخت و نصب محلی، در پوشهٔ پروژه `dotnet pack -c Release` را اجرا کنید و بسته را با `dotnet add package Shahrah.Transport --version 1.1.0 --source <مسیر-پوشه-nupkg>` اضافه کنید.
+برای ساخت و نصب محلی، از ریشهٔ مخزن پکیج `dotnet pack Sipek.Transport/Sipek.Transport.csproj -c Release` را اجرا کنید و بسته را با `dotnet add package Sipek.Transport --version 1.1.0 --source <مسیر-پوشه-nupkg>` اضافه کنید.
 
 ## استفاده
 
-مدیر شاهراه با `POST /api/v1/admin/transport-tokens` و بدنهٔ `{"software":"almas"}` توکن عملیاتی صادر می‌کند. برای نرم‌افزار خارج از فهرست، مثلاً `{"software":"other","name":"بارنامه سپهر"}` بفرستید. مقدار `token` را از پاسخ دریافت کنید و در تنظیمات سرور نرم‌افزار نگه دارید. برای اتصال هر مشتری کد سازمانی همان شرکت فعال را در تنظیماتش ذخیره کنید و در هر فراخوانی از آن استفاده کنید. آدرس سازنده ریشهٔ سایت است.
+مدیر سیپک با `POST /api/v1/admin/transport-tokens` و بدنهٔ `{"software":"almas"}` توکن عملیاتی صادر می‌کند. برای نرم‌افزار خارج از فهرست، مثلاً `{"software":"other","name":"بارنامه سپهر"}` بفرستید. مقدار `token` را از پاسخ دریافت کنید و در تنظیمات سرور نرم‌افزار نگه دارید. برای اتصال هر مشتری کد سازمانی همان شرکت فعال را در تنظیماتش ذخیره کنید و در هر فراخوانی از آن استفاده کنید. آدرس سازنده ریشهٔ سایت است.
 
 ```csharp
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Shahrah.Transport;
+using Sipek.Transport;
 
 var waybill = JObject.Parse(@"{
-  ""sender_national_code"":""0012345678"",
+  ""sender_national_code"":""0012345679"",
   ""receiver_national_code"":""10260623001"",
   ""origin"":{""city_id"":301,""postal_code"":""8915612345""},
   ""destination"":{""city_id"":12,""postal_code"":""1115612345""},
@@ -31,7 +33,7 @@ var organizationCode = "ORG-777";
 var cancellationToken = CancellationToken.None;
 using (var client = new TransportClient("https://example.com", partnerToken))
 {
-    JObject reservation = await client.ReserveAsync("4820193746", "sender", "0012345678", organizationCode, cancellationToken);
+    JObject reservation = await client.ReserveAsync("4820193746", "sender", "0012345679", organizationCode, cancellationToken);
     JObject receiverReservation = await client.ReserveAsync("7310028465", "receiver", "10260623001", organizationCode, cancellationToken);
     JObject inquiry = await client.InquireAsync("4820193746", "sender", waybill, organizationCode, cancellationToken);
     JObject receiverInquiry = await client.InquireAsync("7310028465", "receiver", waybill, organizationCode, cancellationToken);
@@ -90,4 +92,4 @@ JObject confirmed = await client.ConfirmPermitRequestAsync(id, otp, cancellation
 string permitCode = (string)confirmed["data"]["code"];
 ```
 
-کد فقط یک‌بار قابل استفاده است و مهلت و سقف پنج تلاش با تأیید از طریق لینک مشترک‌اند. [راهنمای وب‌سرویس](../../docs/transport-sdk.md)
+کد فقط یک‌بار قابل استفاده است و مهلت و سقف پنج تلاش با تأیید از طریق لینک مشترک‌اند.

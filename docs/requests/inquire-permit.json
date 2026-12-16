@@ -1,0 +1,18 @@
+{
+  "organization_code": "ORG-777",
+  "permit_code": "4820193746",
+  "side": "sender",
+  "sender_national_code": "0012345679",
+  "receiver_national_code": "10260623001",
+  "origin": {
+    "city_id": 301,
+    "postal_code": "8915612345"
+  },
+  "destination": {
+    "city_id": 12,
+    "postal_code": "1115612345"
+  },
+  "cargo_code": "1110200",
+  "fleet_smart_number": "1234567",
+  "driver_national_code": "0084575948"
+}

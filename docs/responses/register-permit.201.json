@@ -1,0 +1,66 @@
+{
+  "data": {
+    "id": 42,
+    "code": null,
+    "user_id": 102,
+    "owner": null,
+    "company_id": null,
+    "company": null,
+    "is_sender": true,
+    "is_receiver": false,
+    "sender_national_code": null,
+    "receiver_national_code": null,
+    "count": 1,
+    "used_count": 0,
+    "remaining_count": 1,
+    "validity_hours": 24,
+    "starts_at": "2027-01-15T08:00:00.000000Z",
+    "expires_at": "2027-01-16T08:00:00.000000Z",
+    "is_expired": false,
+    "status": "pending",
+    "origin": {
+      "province_id": null,
+      "province": null,
+      "city_id": null,
+      "city": null,
+      "postal_code": null
+    },
+    "destination": {
+      "province_id": null,
+      "province": null,
+      "city_id": null,
+      "city": null,
+      "postal_code": null
+    },
+    "transport_companies": [
+      {
+        "id": 20,
+        "name": "باربری نمونه",
+        "organization_code": "ORG-777"
+      }
+    ],
+    "cargo_id": null,
+    "cargo": null,
+    "fleet_smart_number": null,
+    "representative_id": null,
+    "representative": null,
+    "representation_id": null,
+    "employee_id": null,
+    "issued_by_id": 20,
+    "issued_by": {
+      "id": 20,
+      "name": "مدیر نمونه"
+    },
+    "driver_national_code": null,
+    "driver_name": null,
+    "total_price": 50000,
+    "paid_at": null,
+    "created_at": "2027-01-15T08:00:00.000000Z",
+    "confirmation_due_at": null,
+    "confirmation_link_expires_at": null,
+    "confirmed_at": null,
+    "identity_fee": 23000,
+    "amount_due": 78000,
+    "refunded_amount": 0
+  }
+}

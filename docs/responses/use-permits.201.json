@@ -1,0 +1,150 @@
+{
+  "data": {
+    "id": 51,
+    "software_name": "نرم‌افزار نمونه",
+    "used_at": "2027-01-15T08:40:00.000000Z",
+    "waybill": {
+      "sender_national_code": "0012345679",
+      "receiver_national_code": "10260623001",
+      "origin": {
+        "city_id": 301,
+        "postal_code": "8915612345"
+      },
+      "destination": {
+        "city_id": 12,
+        "postal_code": "1115612345"
+      },
+      "cargo_code": "1110200",
+      "fleet_smart_number": "1234567",
+      "driver_national_code": "0084575948",
+      "waybill_number": "1405-778899",
+      "waybill_serial": "B-12",
+      "base_fare": 40000000,
+      "total_fare": 46000000
+    },
+    "company_id": 20,
+    "sender_permit": {
+      "id": 42,
+      "code": "4820193746",
+      "user_id": 102,
+      "owner": {
+        "id": 102,
+        "type": "individual",
+        "name": "صاحب کالای نمونه",
+        "national_code": "0012345679"
+      },
+      "company_id": null,
+      "company": null,
+      "is_sender": true,
+      "is_receiver": false,
+      "sender_national_code": "0012345679",
+      "receiver_national_code": null,
+      "count": 1,
+      "used_count": 1,
+      "remaining_count": 0,
+      "validity_hours": 24,
+      "starts_at": "2027-01-15T08:20:00.000000Z",
+      "expires_at": "2027-01-16T08:20:00.000000Z",
+      "is_expired": false,
+      "status": "issued",
+      "origin": {
+        "province_id": null,
+        "province": null,
+        "city_id": null,
+        "city": null,
+        "postal_code": null
+      },
+      "destination": {
+        "province_id": null,
+        "province": null,
+        "city_id": null,
+        "city": null,
+        "postal_code": null
+      },
+      "transport_companies": [
+        {
+          "id": 20,
+          "name": "باربری نمونه",
+          "organization_code": "ORG-777"
+        }
+      ],
+      "cargo_id": null,
+      "cargo": null,
+      "fleet_smart_number": null,
+      "representative_id": null,
+      "representative": null,
+      "representation_id": null,
+      "employee_id": null,
+      "issued_by_id": 20,
+      "issued_by": {
+        "id": 20,
+        "name": "مدیر نمونه"
+      },
+      "driver_national_code": null,
+      "driver_name": null,
+      "total_price": 50000,
+      "paid_at": "2027-01-15T08:10:00.000000Z",
+      "created_at": "2027-01-15T08:00:00.000000Z",
+      "confirmation_due_at": "2027-01-16T08:10:00.000000Z",
+      "confirmation_link_expires_at": "2027-01-16T08:10:00.000000Z",
+      "confirmed_at": "2027-01-15T08:20:00.000000Z"
+    },
+    "receiver_permit": {
+      "id": 43,
+      "code": "7310028465",
+      "user_id": 103,
+      "owner": {
+        "id": 103,
+        "type": "legal",
+        "name": "گیرندهٔ نمونه",
+        "national_code": "10260623001"
+      },
+      "company_id": null,
+      "company": null,
+      "is_sender": false,
+      "is_receiver": true,
+      "sender_national_code": null,
+      "receiver_national_code": "10260623001",
+      "count": 1,
+      "used_count": 1,
+      "remaining_count": 0,
+      "validity_hours": 24,
+      "starts_at": "2027-01-15T08:20:00.000000Z",
+      "expires_at": "2027-01-16T08:20:00.000000Z",
+      "is_expired": false,
+      "status": "issued",
+      "origin": {
+        "province_id": null,
+        "province": null,
+        "city_id": null,
+        "city": null,
+        "postal_code": null
+      },
+      "destination": {
+        "province_id": null,
+        "province": null,
+        "city_id": null,
+        "city": null,
+        "postal_code": null
+      },
+      "transport_companies": [],
+      "cargo_id": null,
+      "cargo": null,
+      "fleet_smart_number": null,
+      "representative_id": null,
+      "representative": null,
+      "representation_id": null,
+      "employee_id": null,
+      "issued_by_id": 103,
+      "issued_by": {
+        "id": 103,
+        "name": "گیرندهٔ نمونه"
+      },
+      "driver_national_code": null,
+      "driver_name": null,
+      "total_price": 50000,
+      "paid_at": "2027-01-15T08:10:00.000000Z",
+      "created_at": "2027-01-15T08:00:00.000000Z"
+    }
+  }
+}

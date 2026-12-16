@@ -1,0 +1,22 @@
+{
+  "organization_code": "ORG-777",
+  "sender_permit_code": "4820193746",
+  "receiver_permit_code": "7310028465",
+  "sender_national_code": "0012345679",
+  "receiver_national_code": "10260623001",
+  "origin": {
+    "city_id": 301,
+    "postal_code": "8915612345"
+  },
+  "destination": {
+    "city_id": 12,
+    "postal_code": "1115612345"
+  },
+  "cargo_code": "1110200",
+  "fleet_smart_number": "1234567",
+  "driver_national_code": "0084575948",
+  "waybill_number": "1405-778899",
+  "waybill_serial": "B-12",
+  "base_fare": 40000000,
+  "total_fare": 46000000
+}

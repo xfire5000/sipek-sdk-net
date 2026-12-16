@@ -1,0 +1,8 @@
+{
+  "message": "اطلاعات ارسالی نامعتبر است؛ جزئیات در errors آمده است.",
+  "errors": {
+    "sender_permit.reservation": [
+      "مجوز فرستنده: ابتدا این مجوز را رزرو کنید (POST /transport-api/permits/reserve)؛ رزرو شما وجود ندارد یا مهلت آن تمام شده است."
+    ]
+  }
+}
